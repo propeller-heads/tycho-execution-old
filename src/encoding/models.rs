@@ -290,6 +290,7 @@ pub enum TransferType {
     None = 2,
 }
 
+#[cfg(test)]
 mod tests {
     use super::*;
 
