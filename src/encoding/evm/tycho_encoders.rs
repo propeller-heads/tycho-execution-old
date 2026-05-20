@@ -1069,8 +1069,7 @@ mod tests {
             assert_eq!(
                 result.err().unwrap(),
                 EncodingError::FatalError(
-                    "Wrapping/Unwrapping is not available in cyclical swaps"
-                        .to_string()
+                    "Wrapping/Unwrapping is not available in cyclical swaps".to_string(),
                 )
             );
         }
