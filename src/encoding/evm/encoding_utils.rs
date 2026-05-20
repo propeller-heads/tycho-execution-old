@@ -81,7 +81,7 @@ pub fn encode_tycho_router_call(
     signer: Option<PrivateKeySigner>,
 ) -> Result<Transaction, EncodingError> {
     let (mut unwrap, mut wrap) = (false, false);
-    if let Some(action) = solution.native_action.clone() {
+    if let Some(action) = &solution.native_action {
         match action {
             NativeAction::Wrap => wrap = true,
             NativeAction::Unwrap => unwrap = true,
@@ -266,13 +266,13 @@ pub fn encode_input(selector: &str, mut encoded_args: Vec<u8>) -> Vec<u8> {
     // Remove extra prefix if present (32 bytes for dynamic data)
     // Alloy encoding is including a prefix for dynamic data indicating the offset or length
     // but at this point we don't want that
-    if encoded_args.len() > 32 &&
-        encoded_args[..32] ==
-            [0u8; 31]
-                .into_iter()
-                .chain([32].to_vec())
-                .collect::<Vec<u8>>()
-    {
+    // ABI dynamic data offset: 31 zero bytes followed by 0x20 (32)
+    const ABI_OFFSET_32: [u8; 32] = {
+        let mut arr = [0u8; 32];
+        arr[31] = 32;
+        arr
+    };
+    if encoded_args.len() > 32 && encoded_args[..32] == ABI_OFFSET_32 {
         encoded_args = encoded_args[32..].to_vec();
     }
     call_data.extend(encoded_args);

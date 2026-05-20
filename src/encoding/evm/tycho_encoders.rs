@@ -263,7 +263,7 @@ impl TychoEncoder for TychoRouterEncoder {
                 } else {
                     // it is a valid cyclical swap
                     // we don't support any wrapping or unwrapping in this case
-                    if let Some(_native_action) = &solution.native_action {
+                    if solution.native_action.is_some() {
                         return Err(EncodingError::FatalError(
                             "Wrapping/Unwrapping is not available in cyclical swaps".to_string(),
                         ));
@@ -1069,9 +1069,7 @@ mod tests {
             assert_eq!(
                 result.err().unwrap(),
                 EncodingError::FatalError(
-                    "Wrapping/Unwrapping is not available in cyclical swaps"
-                        .to_string()
-                        .to_string()
+                    "Wrapping/Unwrapping is not available in cyclical swaps".to_string(),
                 )
             );
         }
