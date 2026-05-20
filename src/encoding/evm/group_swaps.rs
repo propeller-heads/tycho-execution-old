@@ -34,6 +34,8 @@ impl PartialEq for SwapGroup {
 ///
 /// An example where this applies is the case of USV4, which uses a PoolManager contract
 /// to save token transfers on consecutive swaps.
+///
+/// Returns an empty `Vec` when `swaps` is empty.
 pub fn group_swaps(swaps: &Vec<Swap>) -> Vec<SwapGroup> {
     if swaps.is_empty() {
         return Vec::new();
