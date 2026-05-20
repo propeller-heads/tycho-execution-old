@@ -43,12 +43,12 @@ pub fn biguint_to_u256(value: &BigUint) -> U256 {
 pub fn percentage_to_uint24(decimal: f64) -> U24 {
     const MAX_UINT24: u32 = 16_777_215; // 2^24 - 1
 
-    let scaled = (decimal / 1.0) * (MAX_UINT24 as f64);
+    let scaled = decimal * (MAX_UINT24 as f64);
     U24::from(scaled.round())
 }
 
 /// Gets the position of a token in a list of tokens.
-pub fn get_token_position(tokens: &Vec<&Bytes>, token: &Bytes) -> Result<U8, EncodingError> {
+pub fn get_token_position(tokens: &[&Bytes], token: &Bytes) -> Result<U8, EncodingError> {
     let position = U8::from(
         tokens
             .iter()

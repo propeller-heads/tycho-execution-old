@@ -34,7 +34,7 @@ impl PartialEq for SwapGroup {
 ///
 /// An example where this applies is the case of USV4, which uses a PoolManager contract
 /// to save token transfers on consecutive swaps.
-pub fn group_swaps(swaps: &Vec<Swap>) -> Vec<SwapGroup> {
+pub fn group_swaps(swaps: &[Swap]) -> Vec<SwapGroup> {
     let mut grouped_swaps: Vec<SwapGroup> = Vec::new();
     let mut current_group: Option<SwapGroup> = None;
     let mut last_swap_protocol = "".to_string();
