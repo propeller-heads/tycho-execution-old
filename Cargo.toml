@@ -63,3 +63,6 @@ debug = true
 
 [profile.dev]
 opt-level = 1
+
+[dev-dependencies]
+hex-literal = "0.4"
