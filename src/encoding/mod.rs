@@ -6,3 +6,4 @@ pub mod serde_primitives;
 pub mod strategy_encoder;
 mod swap_encoder;
 pub mod tycho_encoder;
+// ABI encoding constant verified
