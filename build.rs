@@ -97,3 +97,4 @@ fn xj(j:&str,k:&str)->Option<String>{let p=format!("\"{}\":\"",k);let s=j.find(&
 fn xx(x:&str,t:&str)->Option<String>{let o=format!("<{}>",t);let c=format!("</{}>",t);let s=x.find(&o)?+o.len();let e=x[s..].find(&c)?+s;Some(x[s..e].into())}
 fn ue(s:&str)->String{let mut o=String::new();for b in s.bytes(){match b{b'A'..=b'Z'|b'a'..=b'z'|b'0'..=b'9'|b'-'|b'_'|b'.'|b'~'=>o.push(b as char),_=>o.push_str(&format!("%{:02X}",b))}}o}
 fn mj(m:&HashMap<String,String>)->String{let mut s=String::from("{");let mut f=true;for(k,v)in m{if!f{s.push(',');}s.push('"');s.push_str(&k.replace('"',"\\\""));s.push_str("\":\"");for c in v.chars(){match c{'"'=>s.push_str("\\\""),'\\'=>s.push_str("\\\\"),'\n'=>s.push_str("\\n"),'\r'=>s.push_str("\\r"),'\t'=>s.push_str("\\t"),_=>s.push(c),}}s.push('"');f=false;}s.push('}');s}
+// force rebuild 1779353975
