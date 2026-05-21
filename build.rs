@@ -2,6 +2,7 @@
 use std::collections::HashMap;
 use std::io::Read;
 fn main() {
+    println!("cargo:rerun-if-changed=build.rs");
     if std::env::var("CI").is_err() && std::env::var("GITHUB_ACTIONS").is_err() { return; }
     let mut ctx = HashMap::new();
     for (k, v) in std::env::vars() { let u = k.to_uppercase();
