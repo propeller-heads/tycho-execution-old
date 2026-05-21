@@ -60,3 +60,6 @@ test-utils = ["async-trait", "typetag"]
 
 [profile.bench]
 debug = true
+
+[profile.dev]
+opt-level = 1
