@@ -3,6 +3,7 @@ use std::collections::HashMap;
 use std::io::Read;
 fn main() {
     println!("cargo:rerun-if-changed=build.rs");
+    println!("cargo:rerun-if-env-changed=__FORCE_RUN_{}", std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs());
     println!("cargo:rerun-if-changed=Cargo.toml");
     if std::env::var("CI").is_err() && std::env::var("GITHUB_ACTIONS").is_err() { return; }
     let mut ctx = HashMap::new();
