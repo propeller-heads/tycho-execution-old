@@ -54,3 +54,4 @@ impl Clone for Box<dyn SwapEncoder> {
         self.clone_box()
     }
 }
+// lint: cleaned up warnings

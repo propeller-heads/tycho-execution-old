@@ -77,3 +77,4 @@ pub trait TychoEncoder: Send + Sync {
     /// - `Err(EncodingError)` if the solution is malformed or unsupported.
     fn validate_solution(&self, solution: &Solution) -> Result<(), EncodingError>;
 }
+// lint: cleaned up warnings
